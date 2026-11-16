@@ -55,83 +55,75 @@
 
 		</div>
 		<div id="pg_ins2" class="ctn" style="padding: 20px; display: none;">
-			<p>In this task, you will play a game to investigate the causal relationship between treatment solutions 🧪 and plant blooming 🪴.</p>
+			<div>Press the "Space" key to reveal the instructions one paragraph at a time.</div>
 
-			<div style="text-align: center"><img src="static/img/ins.png" style="width:400px"></div>
+			<div style="display: none;"><br>In this task, you will play a flower grower 🧑‍🌾 who wants to increase sales by growing flowers with special purple markings. You are considering treating your plants 🪴 with pigment solutions 🧪 and will investigate the causal relationship between these solutions and the development of purple markings on the flowers.
+		
+			<div style="text-align: center"><br><img src="static/img/ins.png" style="width:400px"></div>
+			</div>
 
-			<br>
-			<p>The first part of the task will have 36 trials. In each trial, you will be asked to judge how effectively a completely new solution (e.g., QTRN52) promotes the blooming of a completely new species of plant (e.g., Velmora — a fictitious name). All solutions have been pre-tested to ensure that they do not prevent any plants from blooming.</p>
+			<div style="display: none;"><br>There is also a special type of bee 🐝 in the growing environment. These bees produce a natural purple secretion that may also cause the flowers that later bloom to develop purple markings. The influence of the bees varies across different plant species.</div>
 
-			<p>You can gather information by clicking the “Run another test” button. Each time you click it, you will observe a new pair of two plants: one that has received the treatment and one that has not. This allows you to compare outcomes under treatment and no treatment. </p>
-			<br>
+			<div style="display: none;"><br>In each trial, you will investigate a completely new pigment solution (e.g., QTRN52) and a completely new plant species (e.g., Velmora — a fictitious name).
 			<div style="text-align: center;"><img src="static/img/demo.png" style="width:400px;border: solid 1px;"></div>
+
+			</div>
+
+			<div style="display: none;"><br>You can gather information by pressing <b>“Run another test”</b>. Each time you run a test, you will observe a new pair of plants: one plant that is treated with the pigment solution and one that is not. Both plants are exposed to the same bee environment. You will then observe whether the flowers that bloom develop purple markings.
+
+			<div style="text-align: center"><br><img src="static/img/bt.png" style="width:400px;border: solid 1px;"></div>
+
+
+			</div>
+
+			<div style="display: none;"><br>Because the bees can also affect the plants, flowers can sometimes develop purple markings even when the plant is not treated with the pigment solution. Therefore, when making the judgement about a pigment solution, it is important to consider the outcomes both with and without the pigment solution.
+
+
+
+			</div>
+
+			<div style="display: none;">
 			<br>
-
-			<p>Plants may bloom on their own even without any treatment, and the probability of self-blooming varies across different plant species. Meanwhile, even an effective treatment may not guarantee blooming every time. Therefore, it is important to consider both treated and untreated cases when making your judgment.</p>
-
-			<br>
-			<div style="text-align: center;"><img src="static/img/bt.png" style="width:400px;border: solid 1px;"></div>
-			<br>
-
-
 			<div id="ins_type_B">
-				You will be asked "Does solution X cause plant Y to bloom?" and need to choose between "No, it has no effect" and "Yes, it has an effect".<br><br>
+				You will be asked "Does Pigment Solution X cause Plant Y to develop purple markings" and need to choose between "No, it has no effect" and "Yes, it has an effect".<br><br>
 
-				In other words, imagine a plant that did not receive the solution and did not bloom. The different options indicate how likely it would have been to bloom if it had received the solution:
+				In other words, imagine a plant that did not receive the pigment solution and whose flowers developed no purple markings. The different options indicate what would have happened if the plant had received the pigment solution:
 				<ul>
 					<li>
-					No, it has no effect: it still would not have bloomed.
+					No, it has no effect: Its flowers still would not have developed purple markings.
 					</li>
 					<li>
-					Yes, it has an effect: it would have had a chance of blooming.
+					Yes, it has an effect: Its flowers would have had a chance of developing purple markings.
 					</li>
 				</ul>
 
-				<br>
-				<div style="text-align: center;"><img src="static/img/demoB.png" style="width:600px;border: solid 1px;"></div><br>
+				<div style="text-align: center;"><img src="static/img/demoB.png" style="width:600px;border: solid 1px;"></div>
 			</div>
 
 			<div id="ins_type_C">
-				You will be asked: "How much does solution X cause plant Y to bloom?". Give a number from 0 to 100. The number represents the causal power of the solution in causing the plant to bloom.<br><br>
+				You will be asked: "How strongly does Pigment Solution X cause Plant Y to develop purple markings?" Give a number from 0 to 100. The number represents the causal power of the pigment solution in causing purple markings to develop. <br><br>
 				
-				In other words, imagine a plant that did not receive the solution and did not bloom. The number indicates how likely it would have been to bloom if it had received the solution — from 0, meaning it still would not have bloomed (0%), to 100, meaning it definitely would have bloomed (100%).<br><br>
+				In other words, imagine a plant that did not receive the pigment solution and whose flowers developed no purple markings. The number indicates how likely its flowers would have been to develop purple markings if the plant had received the pigment solution — from 0, meaning they still would not have developed purple markings (0%), to 100, meaning they definitely would have developed purple markings (100%).<br><br>
 
-				However, you do not need to indicate the exact number. You only need to indicate a range (±10) using the black block, as shown in the example below. Your answer will be counted as correct as long as the true number falls within the selected range ⬇️
+				However, you do not need to specify an exact number. Instead, you will select a range using the black cross, as shown in the example below. The range extends 10 points to the left and 10 points to the right of your selected value. Your answer will be counted as correct if the true causal power falls within this range. ⬇️
 
 				<br><br>
 
 				<div style="text-align: center;"><img src="static/img/demoC.png" style="width:600px;border: solid 1px;"></div><br>
 			</div>
-
-			<div id="ins_type_M">
-				You will be asked "How much does solution X cause plant Y to bloom?" and need to choose between "It has no effect", "It has a small effect", and "It has a large effect". <br><br>
-
-				In other words, imagine a plant that did not receive the solution and did not bloom. The different options indicate how likely it would have been to bloom if it had received the solution:
-				<ul>
-					<li>
-					It has no effect: it still would not have bloomed.
-					</li>
-					<li>
-					It has a small effect: it would have had up to a moderate chance of blooming.
-					</li>
-					<li>
-					It has a large effect: it would have had a high chance of blooming.
-					</li>
-				</ul>
-
-				<br>
-				<div style="text-align: center;"><img src="static/img/demoM.png" style="width:600px; border: solid 1px;"></div><br>
 			</div>
 
-			<p><b>If your answer is correct, you will receive a bonus of £1, minus £0.01 for each test you run during the sampling phase. If your answer is incorrect, you will not receive any bonus. The final bonus will be determined by randomly selecting one of the 36 trials.</b></p>
+			<div style="display: none;"><br>If your answer is correct, you will receive a bonus of £0.8, minus £0.01 for each test you ran during the sampling phase. If your answer is incorrect, you will receive no bonus. Your final bonus will be based on one randomly selected trial out of the 30 trials.</div>
 
-			<p>In each trial you can test up to 60 times. This limit is an upper bound only; it is not a target or expected number of tests, and it does not provide any information about the correct answer. Please decide when to stop based on the evidence observed so far, the reward for a correct judgment, and the cost of each additional test.</p>
+			<div style="display: none;"><br>After giving your answer, you will be asked how confident you are in it. Your confidence rating will not affect your bonus, so please report your confidence as accurately as possible. Use the three confidence levels to reflect how confident you actually feel, rather than always selecting the same level.
 
-			<p>You will then be asked how confident you are in your response. This will not affect your reward, so please try to rate your confidence as accurately as possible. Please avoid always choosing the same one or two confidence levels. Use three of them: </p>
+			<div style="text-align: center;"><br><img src="static/img/demoConf.png" style="width:600px; border: solid 1px;"></div>
 
-			<div style="text-align: center;"><img src="static/img/demoConf.png" style="width:600px; border: solid 1px;"></div><br>
 
-			<p>There is also a second part of the task that is similar to the first part, but we estimate it to take less time. Instructions will appear after you finish the first part. </p>
+			<div><br>There is also a second part of the task that is similar to the first part, but we estimate it to take less time. Instructions will appear after you finish the first part. </div>
+
+			</div>
+
 		</div>
 		
 		<div id="pg_ins3" class="ctn pg_check" style="padding: 20px; display: none;">
@@ -142,14 +134,17 @@
 				<input type="radio" name="check0" value="yes" id="check0_yes" required="required" onclick="click_comprehension()"><label for="check0_yes">True</label><br>
 				<input type="radio" name="check0" value="no" id="check0_no" required="required" onclick="click_comprehension()"><label for="check0_no">False</label><br><br>
 
-				<p>Your bonus will be determined solely by whether your answer is correct. It is not affected by how many times you test.</p>
+				<p>Your bonus will be determined by whether your answer is correct. It is not affected by how many times you run the test.</p>
 				<input type="radio" name="check1" value="yes" id="check1_yes" required="required" onclick="click_comprehension()"><label for="check1_yes">True</label><br>
 				<input type="radio" name="check1" value="no" id="check1_no" required="required" onclick="click_comprehension()"><label for="check1_no">False</label><br><br>
 
-				<p>The confidence rating will not affect your bonus, and you should try to use different levels across trials to reflect your confidence accurately.</p>
+				<p>Each trial involves a new pigment and a new plant. The bees in the background may also have different effects on the purple markings for different plants.</p>
 				<input type="radio" name="check2" value="yes" id="check2_yes" required="required" onclick="click_comprehension()"><label for="check2_yes">True</label><br>
 				<input type="radio" name="check2" value="no" id="check2_no" required="required" onclick="click_comprehension()"><label for="check2_no">False</label><br><br>
 
+				<p>The confidence rating will not affect your bonus. You should use the rating scale to accurately reflect how confident you are on each trial. </p>
+				<input type="radio" name="check3" value="yes" id="check3_yes" required="required" onclick="click_comprehension()"><label for="check3_yes">True</label><br>
+				<input type="radio" name="check3" value="no" id="check3_no" required="required" onclick="click_comprehension()"><label for="check3_no">False</label><br><br>
 
 			</form>
 			<br>
@@ -180,46 +175,39 @@
 	<div id="pg_secondround" class="ctn_nbg" style="display: none;"><!-- style="display: none;" -->
 		<h1>Instructions</h1> <!-- <img src="static/img/ca.png" style="width:50px">  -->
 		<div id="pg_ins_mid" class="ctn" style="padding: 20px;">
-			<p>Well done for 36 trials! The final part of this task would ask you to review some samples you have collected and have another way to make judgments. We will provide screenshots of your samples.</p>
+			<p>Well done for 30 trials! The final part of this task would ask you to review the samples you have collected and have another way to make judgments. We will provide screenshots of your samples.</p>
 
 			<div id="mid_type_B">
-				Previously you have choosen between "No, it has no effect" and "Yes, it has an effect". Now please judge "How much does solution X cause plant Y to bloom?". Give a number from 0 to 100. The number represents the causal power of the solution in causing the plant to bloom.<br><br>
+				Previously you have choosen between "No, it has no effect" and "Yes, it has an effect". 
+
+				Now please judge : "How strongly does Pigment Solution X cause Plant Y to develop purple markings?" Give a number from 0 to 100. The number represents the causal power of the pigment solution in causing purple markings to develop. <br><br>
 				
-				In other words, imagine a plant that did not receive the solution and did not bloom. The number indicates how likely it would have been to bloom if it had received the solution — from 0, meaning it still would not have bloomed (0%), to 100, meaning it definitely would have bloomed (100%).
+				In other words, imagine a plant that did not receive the pigment solution and whose flowers developed no purple markings. The number indicates how likely its flowers would have been to develop purple markings if the plant had received the pigment solution — from 0, meaning they still would not have developed purple markings (0%), to 100, meaning they definitely would have developed purple markings (100%).<br><br>
 
-				However, you do not need to indicate the exact number. You only need to indicate a range (±10) using the black block, as shown in the example below. Your answer will be counted as correct as long as the true number falls within the selected range ⬇️
+				However, you do not need to specify an exact number. Instead, you will select a range using the black block, as shown in the example below. The range extends 10 points to the left and 10 points to the right of your selected value. Your answer will be counted as correct if the true causal power falls within this range. ⬇️
 
-				<br><br>
-				<div style="text-align: center;"><img src="static/img/demoC.png" style="width:600px;border: solid 1px;"></div><br>
-			</div>
-
-			<div id="mid_type_M">
-				Previously you have choosen between "It has no effect", "It has a small effect", and "It has a large effect". Now please judge "How much does solution X cause plant Y to bloom?". Give a number from 0 to 100. The number represents the causal power of the solution in causing the plant to bloom.<br><br>
-				
-				In other words, imagine a plant that did not receive the solution and did not bloom. The number indicates how likely it would have been to bloom if it had received the solution — from 0, meaning it still would not have bloomed (0%), to 100, meaning it definitely would have bloomed (100%).<br><br>
-
-				However, you do not need to indicate the exact number. You only need to indicate a range (±10) using the black block, as shown in the example below. Your answer will be counted as correct as long as the true number falls within the selected range ⬇️
 				<br><br>
 				<div style="text-align: center;"><img src="static/img/demoC.png" style="width:600px;border: solid 1px;"></div><br>
 			</div>
 
 			<div id="mid_type_C">
-				Previously you have judge how much does solution X cause plant Y to bloom. Now please have a simpler binary judgment to choose between "No, it has no effect" and "Yes, it has an effect".<br><br>
+				Previously you how strongly does pigment solution X cause plant Y to develop purple markings. Now please have a simpler binary judgment to choose between "No, it has no effect" and "Yes, it has an effect".<br><br>
 
-				In other words, imagine a plant that did not receive the solution and did not bloom. The different options indicate how likely it would have been to bloom if it had received the solution:
+				In other words, imagine a plant that did not receive the pigment solution and whose flowers developed no purple markings. The different options indicate what would have happened if the plant had received the pigment solution:
 				<ul>
 					<li>
-					No, it has no effect: it still would not had bloom.
+					No, it has no effect: Its flowers still would not have developed purple markings.
 					</li>
 					<li>
-					Yes, it has an effect: it would have had a chance of blooming.
+					Yes, it has an effect: Its flowers would have had a chance of developing purple markings.
 					</li>
 				</ul>
+
 				<br><br>
 				<div style="text-align: center;"><img src="static/img/demoB.png" style="width:600px;border: solid 1px;"></div><br>
 			</div>
 
-			<p> <b>This part includes an additional bonus. This bonus depends only on whether you select the correct answer in this part. At the end of the experiment, one of the 36 trials from this part will be randomly selected. If your answer on that trial is correct, you will receive an additional £0.20. </b></p>
+			<p>This part includes an additional bonus. This bonus depends only on whether you select the correct answer in this part. At the end of the experiment, one of the 30 trials from this part will be randomly selected. If your answer on that trial is correct, you will receive an additional £0.20. </p>
 
 		</div>
 		<br>
@@ -249,22 +237,40 @@
 
 	<!-- <div style="height: 440px;margin-left: auto;margin-right: auto;"> -->
 
-	<div id="ani_container" class="ctn" style=";padding:5px;margin-left: auto;margin-right: auto;">
+	<div id="ani_container" class="ctn" style="height: 550px;padding:5px;margin-left: auto;margin-right: auto;">
 
 	<div id="hint_name" style="color:black;text-align: center; font-size:25px; margin-top: 10px;">You are investigating solution A on plant B</div>
 	<div id="current_sample" style="color:black;text-align: center;font-size: 20px;margin-top:10px;">The current samples:</div>
 
-		<div id="divPlot" style="width: 880px;margin-bottom: 10px;margin-left: auto;margin-right: auto;text-align: center;">
-			<img id="img_sti"  width="600" src="static/sti/outblank.png">
+		<div id="divPlot" style="width: 880px;margin-left: auto;margin-right: auto;text-align: center;">
+			<img id="img_sti"  width="640" src="static/sti/outblank.png">
 		</div>
 
+	<div style="margin-left: auto;margin-right: auto;width:890px;height: 144px;">
+
+	<div class="dis_n">
+		<div style="width: 115px;height:70px;float: left;text-align: right;font-size: 15px;margin-right: 5px;">With Solution: </div>
+		<div id="dis_ne">
+
+		</div>
+	</div>
+	
+	<div class="dis_n">
+		<div style="width: 115px;height:70px;float: left;text-align: right;font-size: 15px;margin-right: 5px;">Without Solution: </div>
+		<div id="dis_nc">
+		</div>
+	</div>
+	</div>
+
+	<div id="hint_bonus" style="color:black;font-size: 16px;text-align:center;clear: both;margin-top:20px"></div>
+<!-- 
 	<div id="hint_sample" style="color:black;font-size: 20px;text-align:center;">You have tested X time(s).</div>
 	<div id="hint_ne" style="color:black;font-size: 20px;text-align:center;margin-top:10px;">There were X case(s) of blooming under solution.</div>
-	<div id="hint_nc" style="color:black;font-size: 20px;text-align:center;margin-top:10px;">There were X case(s) of blooming under no solution.</div>
+	<div id="hint_nc" style="color:black;font-size: 20px;text-align:center;margin-top:10px;">There were X case(s) of blooming under no solution.</div> -->
 
-	<div></div>
-	</div>
-    <!-- </div> -->
+
+
+    </div>
 
 	<!-- <div id="guide_container" class="ctn" style="text-align: center;margin-top:0px;margin-bottom:0px;color: #D41876;"></div> -->
 
@@ -273,34 +279,37 @@
 	<div id="second_hint" style="text-align: center;font-size: 20px;display: none;">You have previous choosen: </div>
 	<div id="B_question_ctn" class="noselect" style="padding:10px;width:800px;margin-right:auto;margin-left:auto;">
 
-			<div id="B_question" style="width:800px;text-align: center;">Does solution X cause plant Y to bloom?</div>
+			<div id="B_question" style="width:800px;text-align: center;">Does solution X cause plant Y to bloom?</div><br>
 			<div style="margin-left: auto; margin-right: auto; width: 700px;padding-bottom:10px;padding-top:15px;display:flex;justify-content:center;gap:30px;">
 				<label for="B0"><input type="radio" name="ansB" value="0" id="B0" required="required" onclick="clickAns()">No, it has no effect</label>
 				<label for="B1"><input type="radio" name="ansB" value="1" id="B1" required="required" onclick="clickAns()">Yes, it has an effect</label><br>
 			</div>
+			<br>
 	</div>
 
+	<div id="C_question_ctn" class="noselect" style="padding:10px;width:600px;margin-right:auto;margin-left:auto;">
+		<div id="C_question" style="width:600px;text-align: center;padding-bottom:10px">How much does solution X cause plant Y to bloom?</div>
 
-	<div id="M_question_ctn" class="noselect" style="padding:10px;width:800px;margin-right:auto;margin-left:auto;">
-			<div id="M_question" style="width:800px;text-align: center;">How much does solution X cause plant Y to bloom?</div>
-			<div style="margin-left: auto; margin-right: auto; width: 700px;padding-bottom:10px;padding-top:15px; display:flex;justify-content:center;gap:25px;">
-				<label  for="M0"><input type="radio" name="ansM" value="0" id="M0" required="required" onclick="clickAns()">It has no effect</label>
-				<label  for="M1"><input type="radio" name="ansM" value="1" id="M1" required="required" onclick="clickAns()">It has a small effect</label>
-				<label  for="M2"><input type="radio" name="ansM" value="2" id="M2" required="required" onclick="clickAns()">It has a large effect</label><br>
-			</div>
-	</div>
+		<br>
 
-	<div id="C_question_ctn" class="noselect" style="padding:10px;width:800px;margin-right:auto;margin-left:auto;">
-		<div id="C_question" style="width:800px;text-align: center;padding-bottom:10px">How much does solution X cause plant Y to bloom?</div>
+		<div id="clickArea">
+		    <div id="sliderWrap">
+		        <div id="mytrack">
+		            <div id="mythumb"></div>
+		        </div>
 
-		<div style="height: 80px; width: 600px; margin-left: auto;margin-right: auto;position:relative;">
-			<input type="range" class="inact_slider" id="answer_slider" min="0" max="100" step="1" onclick="clickAns()">
-			  <div class="sliderticks">
-			  	<!-- class="sliderticks" -->
-	    		<p ><br>0<br>(Not Effective)</p>
-	    		<p ><br>100<br>(Completely Effective)</p>
-	  		  </div>
-	  	</div>
+		        <span class="tick-label left">
+		            0
+		            <small>(Not at all)</small>
+		        </span>
+
+		        <span class="tick-label right">
+		            100
+		            <small>(As strong as possible)</small>
+		        </span>
+		    </div>
+		</div>
+
 	</div>
 
 	</div>
@@ -318,10 +327,9 @@
 
 	<br>
 	<div align="left">
-		<button id="btn_stop" class="btn-primary btn-lg" style="margin-top: 0px;" onclick="btn_stop_click()">I've seen enough</button> <br>
-		<button id="btn_test" class="btn-primary btn-lg" style="margin-top: 10px;" onclick="btn_test_click()">Run another test</button><br>
-		<button id="btn_answer" class="btn-primary btn-lg" style="margin-top: 10px;" onclick="btn_next_click()">Next trial</button>
-
+		<button id="btn_stop" class="btn-primary btn-lg" style="margin-top: 0px;" onclick="btn_stop_click()">I've seen enough </button> <br>
+		<button id="btn_test" class="btn-primary btn-lg" style="margin-top: 0px;" onclick="btn_test_click()">Run another test </button><br>
+		<button id="btn_answer" class="btn-primary btn-lg" style="margin-top: 0px;" onclick="btn_next_click()">Next trial</button>
 	</div>
 	<br>
 	</div>
@@ -386,6 +394,51 @@
 // $('#pg_ins').css('display','none');
 // $('#pg_game').css('display','block');
 // my_trial()
+// $('#question_container').css('display','block');
+/////
+
+$("#clickArea").click(function(e) {
+    let track = $("#mytrack");
+
+    let x = e.pageX - track.offset().left;
+    let width = track.width();
+
+    x = Math.max(0, Math.min(x, width));
+
+    $("#mythumb").css("left", x + "px");
+
+    sans = Math.round(x / width * 100);
+
+    console.log("Value:", sans);
+
+    clickAns();
+});
+
+$(function () {
+  const $paragraphs = $("#pg_ins2").children();
+  let current = 1;
+
+  // Show the first paragraph initially
+  $paragraphs.hide().eq(0).show();
+
+  $(document).on("keydown.pg_ins2", function (e) {
+    if (e.code !== "Space" || e.repeat) return;
+
+    e.preventDefault();
+
+    if (current < $paragraphs.length) {
+      $paragraphs.eq(current).show();
+      current++;
+    } else {
+      // All instructions are visible
+      p2_flag=1;
+      $(document).off("keydown.pg_ins2");
+      $('#btn_forward').prop('disabled',false);
+    }
+  });
+});
+
+
 </script>
 
 </html>

@@ -1,6 +1,121 @@
-*{
-/*  border: 1px solid black;*/
+/**{
+  border: 1px solid black;
 }
+*/
+
+.dis_n{
+  height: 75px;
+  width: 870px;
+}
+
+
+/* Extended clickable area */
+#clickArea {
+    width: 660px;
+    padding: 0 0px;
+    margin: auto;
+    box-sizing: content-box;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    position: relative;
+    left: -30px;
+}
+
+/* Container for the track and labels */
+#sliderWrap {
+    position: relative;
+    width: 600px;
+    margin: auto;
+    padding-bottom: 65px;
+}
+
+/* Slider track */
+#mytrack {
+    width: 600px;
+    height: 20px;
+    margin: auto;
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
+
+    /* Visible track: 6px high */
+    background:
+        linear-gradient(#d3d3d3, #d3d3d3)
+        center / 100% 6px no-repeat;
+}
+
+/* Tick marks at both ends */
+#mytrack::before,
+#mytrack::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 16px;
+    background: #222;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#mytrack::before {
+    left: 0;
+}
+
+#mytrack::after {
+    right: 0;
+}
+
+/* Cross-shaped slider thumb */
+#mythumb {
+    width: 20%;
+    height: 30px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    /* Horizontal and vertical lines */
+    background:
+        linear-gradient(#222, #222) center / 100% 4px no-repeat,
+        linear-gradient(#222, #222) center / 4px 100% no-repeat;
+}
+
+/* Labels for minimum and maximum values */
+.tick-label {
+    position: absolute;
+    top: 42px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #222;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Description below each value */
+.tick-label small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #666;
+}
+
+/* Minimum value label */
+.tick-label.left {
+    left: 0;
+    transform: translateX(-50%);
+}
+
+/* Maximum value label */
+.tick-label.right {
+    right: 0;
+    transform: translateX(50%);
+}
+
+
 /*type*/
 body{
   font-family: Helvetica, 'Arial', 'Sans-Serif';
@@ -101,7 +216,7 @@ img {
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 100px; 
+  width: 1px; 
   height: 25px;
   background: #212121;
   cursor: pointer;

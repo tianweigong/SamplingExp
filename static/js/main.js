@@ -1,5 +1,5 @@
 //default
-const exp_id="planPot";
+const exp_id="pigment";
 const ins_n_total=2; // include the setup, not include the comprehension check
 var page_cur=0;
 var comp_time=0;
@@ -23,24 +23,36 @@ var out_e;
 var out_c;
 var n_second=new Array;
 
+var dis_ne="";
+var dis_nc="";
+
+var myne=new Array;
+var mync=new Array;
+
 
 const exp_start_time=Date.now();
 
-const trial_total=36;
+const trial_total=30;
 // const trial_total=1;
 const trial_list=shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,
-													13,14,15,16,17,18,19,20,21,22,23,24,
-													25,26,27,28,29,30,31,32,33,34,35])
+						  13,14,15,16,17,18,19,20,21,22,23,24,
+						  25,26,27,28,29])
 const sti_power=shuffle(sti_power_all)
 const sti_baserate=shuffle(sti_baserate_all).slice(0, trial_total)
 
-// const myCond=shuffle(["B","C","M"])[1]
+// const myCond=shuffle(["C","B"])[1]
+//const myCond="B"
 const myCond="C"
 
-var ctn_m;
 var ctn_c;
 var ctn_b;
 //related to ins
+
+var sans=0;
+const ppic=["<img src='static/sti/plain.png' style='width: 18px; opacity: 0.3;' >",
+			"<img src='static/sti/purple.png' style='width: 18px;'>"]
+
+var p2_flag=0;
 
 function idpro_check(){
 	if(document.getElementById("idpro").value==""){
@@ -63,16 +75,12 @@ function ins_show() {
 	$('#btn_backward').prop('disabled',true)
 
 	if (myCond=="B"){
-		$('#ins_type_C, #ins_type_M, #mid_type_C, #mid_type_M, #C_question_ctn, #M_question_ctn').css('display','none');
+		$('#ins_type_C, #mid_type_C, #C_question_ctn').css('display','none');
 
-	}else if (myCond=="C"){
-		$('#ins_type_B, #ins_type_M, #mid_type_B, #mid_type_M, #B_question_ctn, #M_question_ctn').css('display','none');
-
-	}else if (myCond=="M"){
-		$('#ins_type_C, #ins_type_B, #mid_type_C, #mid_type_B, #C_question_ctn, #B_question_ctn').css('display','none');
+	}else if(myCond=="C"){
+		$('#ins_type_B, #mid_type_B, #B_question_ctn').css('display','none');
 	}
 
-	ctn_m = document.getElementById("M_question_ctn");
 	ctn_c = document.getElementById("C_question_ctn");
 	ctn_b = document.getElementById("B_question_ctn");
 }
@@ -106,6 +114,11 @@ function ins_next(){
 		$('#btn_forward').prop('disabled',false)
 	}
 
+	if (page_cur==2 && p2_flag==0){
+		$('#btn_forward').prop('disabled',true)
+	}
+
+
 	if (page_cur==ins_n_total+1){ //comprehension check page
 		$('#btn_forward').prop('disabled',true)
 		click_comprehension()
@@ -128,8 +141,9 @@ function click_comprehension(){
 	var check_flag0= document.getElementById("check0_yes").checked || document.getElementById("check0_no").checked
 	var check_flag1= document.getElementById("check1_yes").checked || document.getElementById("check1_no").checked
 	var check_flag2= document.getElementById("check2_yes").checked || document.getElementById("check2_no").checked
+	var check_flag3= document.getElementById("check3_yes").checked || document.getElementById("check3_no").checked
 
-	if (check_flag0&check_flag1&check_flag2){
+	if (check_flag0&check_flag1&check_flag2&check_flag3){
 		$('#btn_forward').prop('disabled',false)
 	}
 }
@@ -142,6 +156,7 @@ function comprehension_check(){
 
 	p=p*document.getElementById("check1_no").checked
 	p=p*document.getElementById("check2_yes").checked
+	p=p*document.getElementById("check3_yes").checked
 
 	if (p){
 		$('#pg_ins'+(ins_n_total+1)).css('display','none')
@@ -164,12 +179,7 @@ function ansRe(){
 		if (document.getElementById("B1").checked){ans=1}
 	}
 	if (myCond=="C"){
-		ans=document.getElementById("answer_slider").value
-	}
-	if (myCond=="M"){
-		if (document.getElementById("M0").checked){ans=0}
-		if (document.getElementById("M1").checked){ans=1}
-		if (document.getElementById("M2").checked){ans=2}
+		ans=sans
 	}
 	return ans
 }
@@ -200,6 +210,9 @@ function my_trial(){
 			"trial_start_time":trial_start_time,
 			"trial_end_time":Date.now()
 		});
+
+		myne.push(dis_ne);
+		mync.push(dis_nc);
 	}
 
 	if (trial_num>=(trial_total-1)){
@@ -213,6 +226,9 @@ function my_trial(){
 	ne_num=0;
 	nc_num=0;
 
+	dis_nc="";
+	dis_ne="";
+
 	p_sti=trial_list[trial_num];
 	pr_e=sti_power[p_sti]+sti_baserate[p_sti]-sti_power[p_sti]*sti_baserate[p_sti];
 	pr_c=sti_baserate[p_sti];
@@ -222,17 +238,18 @@ function my_trial(){
 	$("#progress_indicator").css('width',Number(100*trial_num/trial_total)+'%');
 	// $("#prog_hint").html('Progress: '+trial_num+'/36');
 
-	$('#B0,#B1,#M0,#M1,#M2,#Conf0,#Conf1,#Conf2').prop('checked', false);
-	$("#answer_slider").removeClass('slider'); 
-	$("#answer_slider").addClass('inact_slider');
-	document.getElementById("answer_slider").value="50";
+	$('#B0,#B1,#Conf0,#Conf1,#Conf2').prop('checked', false);
+
+	$("#mythumb").css('display','none');
+
 	$("#question_container").css('display','none');
 	$('#conf_container').css('display','none');
 
+	$("#hint_bonus").html("")
+
 	$("#hint_name").html("You are investigating solution "+slu_nam[trial_num]+" on plant "+pla_nam[trial_num])
-	$("#B_question").html("Does solution "+slu_nam[trial_num]+" cause plant "+pla_nam[trial_num]+" to bloom?")
-	$("#M_question").html("How much does solution "+slu_nam[trial_num]+" cause plant "+pla_nam[trial_num]+" to bloom?")
-	$("#C_question").html("How much does solution "+slu_nam[trial_num]+" cause plant "+pla_nam[trial_num]+" to bloom? <br> (Make sure your estimate is covered by the black block.)")
+	$("#B_question").html("Does pigment solution "+slu_nam[trial_num]+" cause plant "+pla_nam[trial_num]+" to develop purple markings?")
+	$("#C_question").html("How strongly does pigment solution "+slu_nam[trial_num]+" cause plant "+pla_nam[trial_num]+" to develop purple markings? <br> (Make sure your estimate is covered by the black cross.)")
   // $("#guide_container").html("Click 'Start' to watch the clip whenever you are ready")
 
   trial_start_time=Date.now()
@@ -255,15 +272,16 @@ function btn_test_click(){
 
 	$("#img_sti").attr("src","static/sti/outblank.png");
 
-	setTimeout(showout,500) 
+	setTimeout(showout,150) 
 
-	if (sp_num<60){setTimeout(resample,1000)}else{
+	if (sp_num<80){setTimeout(resample,200)}else{
 		$("#btn_stop").prop('disabled', false);
 	}
 
 }
 
 function showout(){
+
 	$("#img_sti").attr("src","static/sti/out"+out_e+out_c+".png");
 	hint_update();
 }
@@ -274,9 +292,22 @@ function resample(){
 }
 
 function hint_update(){//sp_num,ne_num,nc_num
-	$("#hint_sample").html("You have tested "+sp_num+" time(s).");
-	$("#hint_ne").html("There were "+ne_num+" case(s) of blooming under solution.");
-	$("#hint_nc").html("There were "+nc_num+" case(s) of blooming under no solution.");
+
+	if (sp_num>0 && trial2_num==-1){
+		dis_ne=dis_ne+ppic[out_e]
+		dis_nc=dis_nc+ppic[out_c]
+		$("#hint_bonus").html("£0 if your answer is wrong;<br> £"+Math.round(80-sp_num)/100+" if your answer is correct.");
+	}else if (trial2_num>-1){
+		dis_ne=myne[trial2_num];
+		dis_nc=mync[trial2_num];
+		//$("#hint_bonus").html("£0 if your answer is wrong; £0.2 if your answer is correct.")
+	}
+
+	$("#dis_ne").html(dis_ne);
+	$("#dis_nc").html(dis_nc);
+	
+	//$("#hint_bonus").html("£"+Math.round(100-2*sp_num)/100+" if your answer is correct; £"+0+" if your answer is wrong.");
+	
 }
 
 function btn_stop_click(){
@@ -297,9 +328,8 @@ function btn_next_click() {
 }
 
 function clickAns(){
-	$("#answer_slider").removeClass('inact_slider'); 
-	$("#answer_slider").addClass('slider');
 	$("#conf_container").css('display','block');
+	$("#mythumb").css('display','block');
 
 	if (trial2_num==-1){
 			myans.push({"trial":trial_num,"cpow":sti_power[p_sti],"br":sti_baserate[p_sti],
@@ -342,9 +372,8 @@ function ansRe2(){
 			if (document.getElementById("B0").checked){ans=0}
 			if (document.getElementById("B1").checked){ans=1}
 	}else{
-			ans=document.getElementById("answer_slider").value
+			ans=sans
 	}
-
 	return ans
 }
 
@@ -355,8 +384,14 @@ function my_trial_two(){
 	$("#pg_game").css('display','block');
 	$("#pg_secondround").css('display','none');
 	$("#img_sti").attr("src","static/sti/outblank.png");
+	$("#hint_bonus").html("")
 
-	n_second=Array.from({length: 36}, (_, i) => i);
+
+	$('#ani_container').css("height","220px");
+	$('#sti_container').css("height","100px");
+	$("#hint_name").css("margin-bottom","20px");
+
+	n_second=Array.from({length: 30}, (_, i) => i);
 
 	if (trial_num>(trial_total-1)){
 		mydata.push({"trial":trial_num,"cpow":sti_power[p_sti],"br":sti_baserate[p_sti],
@@ -390,17 +425,15 @@ function my_trial_two(){
 	
 	hint_update();
 	$("#progress_indicator").css('width','100%');
-	$("#progress_indicator2").css('width',Number(100*(trial_num-36)/trial_total)+'%');
+	$("#progress_indicator2").css('width',Number(100*(trial_num-30)/trial_total)+'%');
 	// $("#prog_hint").html('Progress: '+trial_num+'/36');
-
 
 	$('#Conf0,#Conf1,#Conf2').prop('checked', false);
 	$('#conf_container').css('display','none');
 
 	$("#hint_name").html("You were investigating solution "+slu_nam[n_second[trial2_num]]+" on plant "+pla_nam[n_second[trial2_num]]+".")
-	$("#B_question").html("Does solution "+slu_nam[n_second[trial2_num]]+" cause plant "+pla_nam[n_second[trial2_num]]+" to bloom?")
-	$("#M_question").html("How much does solution "+slu_nam[n_second[trial2_num]]+" cause plant "+pla_nam[n_second[trial2_num]]+" to bloom?")
-	$("#C_question").html("How much does solution "+slu_nam[n_second[trial2_num]]+" cause plant "+pla_nam[n_second[trial2_num]]+" to bloom? <br> (Make sure your estimate is covered by the black block.)")
+	$("#B_question").html("Does pigment solution "+slu_nam[n_second[trial2_num]]+" cause plant "+pla_nam[n_second[trial2_num]]+" to develop purple markings?")
+	$("#C_question").html("How strongly does pigment solution "+slu_nam[n_second[trial2_num]]+" cause plant "+pla_nam[n_second[trial2_num]]+" to develop purple markings? <br> (Make sure your estimate is covered by the black cross.)")
 
 	itf_update();
 
@@ -409,7 +442,7 @@ function my_trial_two(){
 }
 
 function itf_update(){
-	$('#B_question_ctn,#C_question_ctn,#M_question_ctn').css('display','none');
+	$('#B_question_ctn,#C_question_ctn').css('display','none');
 
 	$('#second_hint').css('display','block');
 
@@ -425,37 +458,37 @@ function itf_update(){
 		$('#B'+mydata[n_second[trial2_num]].answer).prop('checked', true)  
 		$("#B_question_ctn").css({"opacity": "0.5","pointer-events": "none"});
 
-		document.getElementById("answer_slider").value="50";
-		$("#answer_slider").removeClass('slider'); 
-		$("#answer_slider").addClass('inact_slider');
 
+		$("#mythumb").css('display','none');
+
+		//$("#B_question_ctn").css("border", "1px solid #bc68f7");
 
 	}else if (myCond=="C"){
 		$('#C_question_ctn,#B_question_ctn').css('display','block');
 		ctn_b.parentNode.insertBefore(ctn_c, ctn_b);
 
-		document.getElementById("answer_slider").value=mydata[n_second[trial2_num]].answer
-		$("#answer_slider").removeClass('inact_slider'); 
-		$("#answer_slider").addClass('slider');
+		setSliderValue(mydata[n_second[trial2_num]].answer)
+
+		$("#mythumb").css('display','block');
+
+
 		$("#C_question_ctn").css({"opacity": "0.5","pointer-events": "none"});
 
 		$('#B0,#B1').prop('checked', false);
 
-	}else if (myCond=="M"){
-		$('#M_question_ctn,#C_question_ctn').css('display','block');
-		ctn_c.parentNode.insertBefore(ctn_m, ctn_c);
+		//$("#C_question_ctn").css("border", "1px solid #bc68f7");
 
-		$('#M0,#M1,#M2').prop('checked', false);
-		$('#M'+mydata[n_second[trial2_num]].answer).prop('checked', true)  
-		$("#M_question_ctn").css({"opacity": "0.5","pointer-events": "none"});
-
-		document.getElementById("answer_slider").value="50";
-		$("#answer_slider").removeClass('slider'); 
-		$("#answer_slider").addClass('inact_slider');
 	}
-
 }
 
+
+function setSliderValue(value) {
+    // Clamp value between 0 and 100
+    value = Math.max(0, Math.min(100, value));
+
+    // Move the thumb to the corresponding position
+    $("#mythumb").css("left", value + "%");
+}
 
 
 const supabaseUrl =
